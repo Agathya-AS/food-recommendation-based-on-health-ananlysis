@@ -26,7 +26,7 @@
             <!-- Quick fix for user_id relation... -->
             <div class="form-group">
                 <label for="age">User Id:</label>
-                <input type="number" id="user_id" name="user_id" required>
+                <input type="hidden" id="user_id" name="user_id">
             </div>
             <div class="form-group">
                 <label for="age">Age:</label>
@@ -87,7 +87,8 @@
                 </select>
             </div>
             <div class="form-buttons">
-                <button type="submit" onclick="openAllergyInfoForm()">Submit</button>
+                <!-- <button type="submit" onclick="openAllergyInfoForm()">Submit</button> -->
+                <button type="submit">Submit</button>
                 <button type="button" onclick="closeUserInfoForm()">Close</button> 
             </div>
         </form>
@@ -100,7 +101,7 @@
             <!-- Quick fix for user_id relation... -->
             <div class="form-group">
                 <label for="age">User Id:</label>
-                <input type="number" id="user_id" name="user_id" required>
+                <input type="hidden" id="user_id" name="user_id">
             </div>    
             <div class="form-group">
                 <label for="allergy-name">Allergy Name:</label>
@@ -131,8 +132,9 @@
                 <input type="date" id="diagnosed-date" name="diagnosed-date" required>
             </div>
             <div class="form-buttons">
-                <button type="submit" onclick="openRecommendationModal()">Submit</button>
+                <!-- <button type="submit" onclick="openRecommendationModal()">Submit</button> -->
                 <!-- <button type="button" onclick="submitAllergyInfo()">Submit</button> -->
+                 <button type="submit">Submit</button>
                 <button type="button" onclick="closeAllergyInfoForm()">Close</button>
             </div>
         </form>
@@ -146,20 +148,6 @@
       <h2>Recommendations:</h2>
       <ul id="recommendationsList"></ul>
     </div>
-    
-
-    <!-- Recommendation Display
-    <div id="recommendation-display" style="display:none;">
-        <h3>Recommended Food Items</h3>
-        <ul id="recommendation-list"></ul>
-    </div> -->
-    <!-- Recommendations List -->
-
-<!-- <div id="recommendation-display" style="display:none;">
-
-
-</div> -->
     <script src="page2.js"></script>
-    <!-- <script src="script.js"></script> -->
 </body>
 </html>

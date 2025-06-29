@@ -94,7 +94,7 @@ const backendUrl = 'http://localhost:3000'; // Replace with your backend URL
     // Event Listener for Recommend Now Button
     document.getElementById('recommend-now-btn').addEventListener('click', () => {
         console.log('clicking' );
-        getRecommendations(12);
+        getRecommendations(4);
     });
 
 function validateUserInfo(data) {
@@ -190,21 +190,32 @@ async function saveAllergyInfo(allergyData) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+    const userId = localStorage.getItem("userId");
+
+    if (userId) {
+        document.querySelectorAll("input[name=user_id]").forEach(input => {
+            input.type = "hidden";
+            input.value = userId;
+        });
+    }
+
     const userInfoForm = document.querySelector("#user-info-form");
+    console.log("Form found:", userInfoForm);
     const foodAllergyForm = document.querySelector("#food-allergy-form");
     
     userInfoForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
+        e.preventDefault(); 
+        console.log("Submitting form...")
 
         const userInfoData = { 
-            userId : userInfoForm.querySelector('input[name=user_id]').value.trim(),
+            userId : userId,
             age : userInfoForm.querySelector('input[name=age]').value.trim(),
             gender : userInfoForm.querySelector('select[name=gender]').value.trim(),
             weight : userInfoForm.querySelector('input[name=weight]').value.trim(),
             height : userInfoForm.querySelector('input[name=height]').value.trim(),
             activityLevel : userInfoForm.querySelector('select[name=activity-level]').value.trim(),
             dietaryPreferences : userInfoForm.querySelector('select[name=dietary-preferences]').value.trim(),
-            healthConditions : userInfoForm.querySelector('textarea[name=health-conditions]').value.trim()
+            healthConditions : userInfoForm.querySelector('select[name=health-conditions]').value.trim()
         }
 
         // validations for each one
@@ -230,8 +241,8 @@ document.addEventListener("DOMContentLoaded", () => {
         e.preventDefault();
 
         const allergyData = { 
-            userId : foodAllergyForm.querySelector('input[name=user_id]').value.trim(),
-            allergyName : foodAllergyForm.querySelector('input[name=allergy-name]').value.trim(),
+            userId : userId,
+            allergyName : foodAllergyForm.querySelector('select[name=allergy-name]').value.trim(),
             severityLevel : foodAllergyForm.querySelector('select[name=severity-level]').value.trim(),
             diagnosedDate : foodAllergyForm.querySelector('input[name=diagnosed-date]').value.trim(),
         }

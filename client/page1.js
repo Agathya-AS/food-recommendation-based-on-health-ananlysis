@@ -84,8 +84,10 @@ document.addEventListener("DOMContentLoaded", () => {
             const data = await response.json();
 
             if (response.ok) {
+                localStorage.setItem("userId", data.user_id);
                 alert("Signup successful!");
                 signupForm.reset();
+                window.location.href = "page2.html"
             } else {
                 errorMessage.textContent = data.error || "Signup failed. Please try again.";
             }

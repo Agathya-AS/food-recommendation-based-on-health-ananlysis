@@ -189,7 +189,7 @@ app.get('/api/recipes', (req, res) => {
   
       // Send the fetched data as a response
       res.status(200).json(results);
-      console.log('Fetched recipes:', results);
+    //   console.log('Fetched recipes:', results);
     });
   });
 
